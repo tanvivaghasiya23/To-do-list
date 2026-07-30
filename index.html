@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A modern drag-and-drop To-Do List application" />
+    <title>TaskFlow - Modern To-Do List</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="app-container">
+        <!-- ===== HEADER ===== -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 11l3 3L22 4"></path>
+                        <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"></path>
+                    </svg>
+                    <h1>TaskFlow</h1>
+                </div>
+                <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">
+                    <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- ===== MAIN CONTENT ===== -->
+        <main class="main-content">
+            <!-- Add Task Form -->
+            <section class="add-task-section">
+                <form id="taskForm" class="task-form">
+                    <div class="form-row">
+                        <input
+                            type="text"
+                            id="taskInput"
+                            class="task-input"
+                            placeholder="What needs to be done?"
+                            required
+                            maxlength="100"
+                        />
+                        <button type="submit" class="btn-add" aria-label="Add task">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="form-row secondary">
+                        <select id="categorySelect" class="category-select">
+                            <option value="Work">💼 Work</option>
+                            <option value="Personal">🏠 Personal</option>
+                            <option value="Study">📚 Study</option>
+                            <option value="Health">💪 Health</option>
+                            <option value="Shopping">🛒 Shopping</option>
+                        </select>
+                        <input type="date" id="dueDateInput" class="date-input" />
+                    </div>
+                </form>
+            </section>
+
+            <!-- Search & Filters -->
+            <section class="controls-section">
+                <div class="search-box">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" id="searchInput" placeholder="Search tasks..." />
+                </div>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="Work">💼 Work</button>
+                    <button class="filter-btn" data-filter="Personal">🏠 Personal</button>
+                    <button class="filter-btn" data-filter="Study">📚 Study</button>
+                    <button class="filter-btn" data-filter="Health">💪 Health</button>
+                    <button class="filter-btn" data-filter="Shopping">🛒 Shopping</button>
+                </div>
+            </section>
+
+            <!-- Task Stats -->
+            <section class="stats-section">
+                <div class="stat-card">
+                    <span class="stat-number" id="totalCount">0</span>53
+                    <span class="stat-label">Total</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="pendingCount">0</span>
+                    <span class="stat-label">Pending</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="completedCount">0</span>
+                    <span class="stat-label">Completed</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="overdueCount">0</span>
+                    <span class="stat-label">Overdue</span>
+                </div>
+            </section>
+
+            <!-- Task Lists -->
+            <section class="tasks-section">
+                <div class="task-column">
+                    <h2 class="column-title">
+                        <span class="title-icon">📋</span>
+                        Pending Tasks
+                    </h2>
+                    <div id="pendingTasks" class="task-list drop-zone"></div>
+                </div>
+                <div class="task-column">
+                    <h2 class="column-title">
+                        <span class="title-icon">✅</span>
+                        Completed Tasks
+                    </h2>
+                    <div id="completedTasks" class="task-list drop-zone"></div>
+                </div>
+            </section>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="empty-state hidden">
+                <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                    <path d="M9 11l3 3L22 4"></path>
+                    <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"></path>
+                </svg>
+                <p>No tasks yet. Add one above!</p>
+            </div>
+        </main>
+
+        <!-- ===== FOOTER ===== -->
+        <footer class="app-footer">
+            <p>Built with ❤️ using Vanilla JavaScript</p>
+        </footer>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Edit Task</h3>
+            <form id="editForm">
+                <input type="text" id="editTitle" required maxlength="100" />
+                <select id="editCategory">
+                    <option value="Work">💼 Work</option>
+                    <option value="Personal">🏠 Personal</option>
+                    <option value="Study">📚 Study</option>
+                    <option value="Health">💪 Health</option>
+                    <option value="Shopping">🛒 Shopping</option>
+                </select>
+                <input type="date" id="editDueDate" />
+                <div class="modal-actions">
+                    <button type="button" id="cancelEdit" class="btn-secondary">Cancel</button>
+                    <button type="submit" class="btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
